@@ -57,6 +57,12 @@
 			<artifactId>sa-token-spring-boot4-starter</artifactId>
 			<version>1.46.0</version>
 		</dependency>
+		<!-- Sa-Token 整合 SpringAOP 实现注解鉴权, 不加这个注解默认只在 controller 层生效，有这个可以在任意地方使用 -->
+		<dependency>
+			<groupId>cn.dev33</groupId>
+			<artifactId>sa-token-spring-aop</artifactId>
+			<version>1.46.0</version>
+		</dependency>
 	</dependencies>
 
 	<build>
