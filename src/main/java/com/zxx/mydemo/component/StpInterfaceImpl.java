@@ -21,7 +21,7 @@ public class StpInterfaceImpl implements StpInterface {
 		list.add("user.get");
 		// list.add("user.delete");
 		list.add("art.*");
-		list.add("demo:hi");
+		list.add("demo:*");
 		return list;
 	}
 
