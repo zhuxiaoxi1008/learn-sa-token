@@ -2,11 +2,16 @@ package com.zxx.mydemo.controller;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+
 
 @RestController
 @RequestMapping("/user")
@@ -58,4 +63,21 @@ public class LoginController {
         map.put("loginId", StpUtil.getLoginId());
         return SaResult.data(map);
     }
+
+    @GetMapping("dologout/{userId}")
+    public SaResult doLogout(@PathVariable Long userId) {
+        System.out.println("logou userId: " + userId);
+        StpUtil.logout(userId);
+        StpUtil.logout(10001);
+        return SaResult.ok();
+    }
+
+    @GetMapping("kickout/{userId}")
+    public SaResult doKickout(@PathVariable ("userId") Long userId) {
+        System.out.println("kickout userId: " + userId);
+        StpUtil.kickout(userId);
+        StpUtil.kickout(10001);
+        return SaResult.ok();
+    }
+    
 }

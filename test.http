@@ -17,3 +17,11 @@ http://localhost:8081/user/logout
 
 ### 获取用户信息
 http://localhost:8081/user/userInfo
+
+
+### 强制注销
+http://localhost:8081/user/dologout/1001
+
+
+### 踢人下线
+http://localhost:8081/user/kickout/1001
