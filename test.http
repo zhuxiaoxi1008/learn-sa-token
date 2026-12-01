@@ -1,0 +1,7 @@
+
+### login
+http://localhost:8081/user/doLogin?username=zhang&password=123456
+
+
+### isLogin
+http://localhost:8081/user/isLogin
