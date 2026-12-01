@@ -25,3 +25,11 @@ http://localhost:8081/user/dologout/1001
 
 ### 踢人下线
 http://localhost:8081/user/kickout/1001
+
+### 鉴权测试
+
+### demo:hi
+http://localhost:8081/demo/hi
+
+### demo:add
+http://localhost:8081/demo/add
