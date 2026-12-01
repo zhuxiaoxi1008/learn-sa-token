@@ -1,0 +1,61 @@
+package com.zxx.mydemo.controller;
+
+import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.util.SaResult;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/user")
+public class LoginController {
+
+    // 👉 删掉！不需要注入 StpInterface，Sa-Token自动调用
+    // @Autowired
+    // private StpInterface stpInterfaceImpl;
+
+    // 测试登录
+    @RequestMapping("doLogin")
+    public String doLogin(String username, String password) {
+        if ("zhang".equals(username) && "123456".equals(password)) {
+            StpUtil.login(10001);
+            return "登录成功";
+        }
+        return "登录失败";
+    }
+
+    // 查询登录状态
+    @RequestMapping("isLogin")
+    public String isLogin() {
+        return "当前会话是否登录：" + StpUtil.isLogin();
+    }
+
+    // 查询 Token 信息
+    @RequestMapping("tokenInfo")
+    public SaResult tokenInfo() {
+        return SaResult.data(StpUtil.getTokenInfo());
+    }
+
+    // 测试注销
+    @RequestMapping("logout")
+    public SaResult logout() {
+        StpUtil.logout();
+        return SaResult.ok();
+    }
+
+    // ✅ 正确获取权限、角色
+    @RequestMapping("userInfo")
+    public SaResult userInfo() {
+        // 先判断是否登录，防止未登录报错
+        if (!StpUtil.isLogin()) {
+            return SaResult.error("未登录");
+        }
+        Map<String, Object> map = new HashMap<>();
+        map.put("permission", StpUtil.getPermissionList());
+        map.put("roles", StpUtil.getRoleList());
+        map.put("loginId", StpUtil.getLoginId());
+        return SaResult.data(map);
+    }
+}

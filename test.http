@@ -5,3 +5,15 @@ http://localhost:8081/user/doLogin?username=zhang&password=123456
 
 ### isLogin
 http://localhost:8081/user/isLogin
+
+
+### 查询 Token 信息
+http://localhost:8081/user/tokenInfo
+
+
+### 测试注销
+http://localhost:8081/user/logout
+
+
+### 获取用户信息
+http://localhost:8081/user/userInfo
