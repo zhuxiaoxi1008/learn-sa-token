@@ -25,3 +25,11 @@ java: Clean Java Language Workspace
 | @SaCheckHttpDigest | Digest 认证 | 注解里写账密 | NotDigestAuthException | ⭐ |
 
 这个表格清晰地展示了各个 Sa-Token 注解的功能、数据来源、可能抛出的异常以及实用度评级。
+
+---
+
+| 类型 | 绑定维度 | 获取方式 | 多端登录时 |
+|------|---------|---------|-----------|
+| Account-Session | 账号 ID | StpUtil.getSession() | 共享（PC/APP 同一份数据） |
+| Token-Session | Token 值 | StpUtil.getTokenSession() | 隔离（每个设备独立） |
+| Custom-Session | 自定义 Key | SaSessionCustomUtil.getSessionById(key) | 按 key 而定 |

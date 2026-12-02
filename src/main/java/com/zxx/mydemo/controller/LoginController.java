@@ -1,17 +1,18 @@
 package com.zxx.mydemo.controller;
 
-import cn.dev33.satoken.annotation.SaCheckLogin;
-import cn.dev33.satoken.annotation.SaIgnore;
-import cn.dev33.satoken.stp.StpUtil;
-import cn.dev33.satoken.util.SaResult;
+import java.util.HashMap;
+import java.util.Map;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
-import java.util.Map;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import com.zxx.mydemo.entity.User;
+
+import cn.dev33.satoken.session.SaSession;
+import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.util.SaResult;
 
 
 
@@ -28,6 +29,11 @@ public class LoginController {
     public String doLogin(String username, String password) {
         if ("zhang".equals(username) && "123456".equals(password)) {
             StpUtil.login(10001);
+            SaSession session = StpUtil.getSession();
+            User user = new User();
+            user.setUsername(username);
+            user.setPassword(password);
+            session.set("user", user);
             return "登录成功";
         }
         return "登录失败";
@@ -42,6 +48,8 @@ public class LoginController {
     // 查询 Token 信息
     @RequestMapping("tokenInfo")
     public SaResult tokenInfo() {
+        SaSession session = StpUtil.getSession();
+        System.out.println(session.get("user").toString());
         return SaResult.data(StpUtil.getTokenInfo());
     }
 
