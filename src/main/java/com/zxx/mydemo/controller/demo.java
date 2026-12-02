@@ -11,13 +11,11 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 public class Demo {
     
     @GetMapping("/hi")
-    @SaCheckPermission("demo:hi")
     public String hi(){
         return "hello world";
     }
 
     @GetMapping("add")
-    @SaCheckPermission("demo:add")
     public String add(){
         return "add success";
     }

@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/user")
-@SaCheckLogin
 public class LoginController {
 
     // 👉 删掉！不需要注入 StpInterface，Sa-Token自动调用
@@ -26,7 +25,6 @@ public class LoginController {
 
     // 测试登录
     @RequestMapping("doLogin")
-    @SaIgnore // 忽略鉴权
     public String doLogin(String username, String password) {
         if ("zhang".equals(username) && "123456".equals(password)) {
             StpUtil.login(10001);
