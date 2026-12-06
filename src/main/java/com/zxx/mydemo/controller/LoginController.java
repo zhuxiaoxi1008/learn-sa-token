@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.zxx.mydemo.entity.User;
 
 import cn.dev33.satoken.session.SaSession;
+import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 
@@ -26,17 +27,22 @@ public class LoginController {
 
     // 测试登录
     @RequestMapping("doLogin")
-    public String doLogin(String username, String password) {
+    public SaResult doLogin(String username, String password) {
         if ("zhang".equals(username) && "123456".equals(password)) {
             StpUtil.login(10001);
+            
             SaSession session = StpUtil.getSession();
             User user = new User();
             user.setUsername(username);
             user.setPassword(password);
             session.set("user", user);
-            return "登录成功";
+            // return "登录成功";
+            SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
+            tokenInfo.setLoginDeviceType("PC");
+            return SaResult.data(tokenInfo);
         }
-        return "登录失败";
+        // return "登录失败";
+        return SaResult.error("登录失败");
     }
 
     // 查询登录状态
