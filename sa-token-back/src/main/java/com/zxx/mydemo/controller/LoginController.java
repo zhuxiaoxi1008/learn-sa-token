@@ -3,9 +3,12 @@ package com.zxx.mydemo.controller;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.zxx.mydemo.entity.User;
@@ -21,15 +24,19 @@ import cn.dev33.satoken.util.SaResult;
 @RequestMapping("/user")
 public class LoginController {
 
+    private static final Logger log = LoggerFactory.getLogger(LoginController.class);
+
     // 👉 删掉！不需要注入 StpInterface，Sa-Token自动调用
     // @Autowired
     // private StpInterface stpInterfaceImpl;
 
     // 测试登录
     @RequestMapping("doLogin")
-    public SaResult doLogin(String username, String password) {
-        if ("zhang".equals(username) && "123456".equals(password)) {
-            StpUtil.login(10001);
+    public SaResult doLogin(@RequestParam String username, String password, String deviceType) {
+        log.info("username: {}, password: {}, deviceType: {}", username, password, deviceType);
+        if ("admin".equals(username) && "admin".equals(password)) {
+            
+            StpUtil.login(10001, deviceType);
             
             SaSession session = StpUtil.getSession();
             User user = new User();
@@ -38,7 +45,7 @@ public class LoginController {
             session.set("user", user);
             // return "登录成功";
             SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
-            tokenInfo.setLoginDeviceType("PC");
+            // tokenInfo.setLoginDeviceType("PC");
             return SaResult.data(tokenInfo);
         }
         // return "登录失败";

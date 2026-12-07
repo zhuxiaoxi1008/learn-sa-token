@@ -1,5 +1,7 @@
 package com.zxx.mydemo.current;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -17,15 +19,15 @@ import cn.dev33.satoken.util.SaResult;
 @RestControllerAdvice
 public class GlobalException {
 
+	private static final Logger log = LoggerFactory.getLogger(GlobalException.class);
+
 	// 拦截：未登录异常
 	@ExceptionHandler(NotLoginException.class)
 	public SaResult handlerException(NotLoginException e) {
-
-		// 打印堆栈，以供调试
-		e.printStackTrace(); 
-
-		// 返回给前端
-		return SaResult.error(e.getMessage());
+		// e.getType() 可区分具体原因：-1=未提供token, -2=无效, -3=过期, -4=被顶下线, -5=被踢下线
+        log.warn("认证失败: type={}, message={}", e.getType(), e.getMessage());
+        return SaResult.error("未登录或登录已过期，请重新登录")
+                       .setCode(401);
 	}
 
 	// 拦截：缺少权限异常

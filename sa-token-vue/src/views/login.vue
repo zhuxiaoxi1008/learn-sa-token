@@ -19,8 +19,8 @@ import request from '@/utils/request'
 import router from '@/router'
 
 const form = ref({
-  username: 'zhang',
-  password: '123456'
+  username: 'admin',
+  password: 'admin'
 })
 
 const handleLogin = async () => {
@@ -29,7 +29,8 @@ const handleLogin = async () => {
     const res = await request.get('/user/doLogin', {
       params: {
         username: form.value.username,
-        password: form.value.password
+        password: form.value.password,
+        deviceType: 'PC'
       }
     })
     let tokenValue = res.data.tokenValue

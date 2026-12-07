@@ -1,4 +1,5 @@
 import axios from 'axios'
+import router from '@/router'
 
 // 创建实例
 const service = axios.create({
@@ -24,6 +25,10 @@ service.interceptors.request.use(
 // 响应拦截器
 service.interceptors.response.use(
   response => {
+    if(response.data.code === 401) {
+      console.warn('登录过期，请重新登录')
+      router.push('/login')
+    }
     return response.data
   },
   error => {
