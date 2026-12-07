@@ -36,7 +36,7 @@ public class LoginController {
         log.info("username: {}, password: {}, deviceType: {}", username, password, deviceType);
         if ("admin".equals(username) && "admin".equals(password)) {
             
-            StpUtil.login(10001, deviceType);
+            StpUtil.login(10001);
             
             SaSession session = StpUtil.getSession();
             User user = new User();

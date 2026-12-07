@@ -1,7 +1,17 @@
 <script setup lang="ts">
+  import router from '@/router';
+import request from '@/utils/request';
+
 defineProps<{
   msg: string
 }>()
+
+const logout = async () => {
+  const res = await request.get('/user/logout')
+  if (res.code == 200) {
+    router.push('/login')
+  }
+}
 </script>
 
 <template>
@@ -13,6 +23,9 @@ defineProps<{
       <a href="https://vuejs.org/" target="_blank" rel="noopener">Vue 3</a>. What's next?
     </h3>
   </div>
+  <div>
+      <button @click="logout">退出登录</button>
+    </div>
 </template>
 
 <style scoped>
