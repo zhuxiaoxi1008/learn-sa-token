@@ -46,6 +46,6 @@ public class LoginController {
 
     @GetMapping("/userInfo")
     public SysUser userInfo() {
-        return sysUserService.getUserInfo();
+        return SaResult.ok("获取用户信息成功").setData(sysUserService.getUserInfo());
     }
 }
