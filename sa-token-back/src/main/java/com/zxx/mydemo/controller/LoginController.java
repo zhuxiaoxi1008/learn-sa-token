@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.zxx.mydemo.entity.User;
 
+import cn.dev33.satoken.secure.SaSecureUtil;
 import cn.dev33.satoken.session.SaSession;
 import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
@@ -63,6 +64,17 @@ public class LoginController {
     public SaResult tokenInfo() {
         SaSession session = StpUtil.getSession();
         System.out.println(session.get("user").toString());
+        // 定义秘钥和明文
+        String key = "123456";
+        String text = "Sa-Token 一个轻量级java权限认证框架";
+
+        // 加密 
+        String ciphertext = SaSecureUtil.aesEncrypt(key, text);
+        System.out.println("AES加密后：" + ciphertext);
+
+        // 解密 
+        String text2 = SaSecureUtil.aesDecrypt(key, ciphertext);
+        System.out.println("AES解密后：" + text2);
         return SaResult.data(StpUtil.getTokenInfo());
     }
 

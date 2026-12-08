@@ -43,3 +43,23 @@ spring:
     restart:
       enabled: true
       additional-paths: src/main/java
+
+# 数据源配置
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://127.0.0.1:5432/sa-token
+    username: root
+    password: 123456
+
+# mybatis-plus 配置
+mybatis-plus:
+  # mapper xml文件路径（用于复杂查询）
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体类扫描路径
+  type-aliases-package: com.zxx.mydemo.entity
+  configuration:
+    # 驼峰命名转换
+    map-underscore-to-camel-case: true
+    # SQL日志打印（开发环境）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+

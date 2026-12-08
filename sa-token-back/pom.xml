@@ -82,6 +82,44 @@
 			<artifactId>sa-token-fastjson</artifactId>
 			<version>1.46.0</version>
 		</dependency>
+
+		<!-- 只需引入MP，它会自动带上MyBatis依赖 -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+			<version>3.5.19</version>
+		</dependency>
+
+		<!-- PostgreSQL驱动 -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- MP代码生成器（可选，但强烈推荐） -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-generator</artifactId>
+			<version>3.5.19</version>
+		</dependency>
+
+		<!-- 生成器模板引擎 -->
+		<dependency>
+			<groupId>org.freemarker</groupId>
+			<artifactId>freemarker</artifactId>
+			<version>2.3.32</version>
+		</dependency>
+
+		<!-- ✅ MP 3.5.9+ 分页等插件在这个独立模块里 -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-jsqlparser</artifactId>
+			<version>3.5.19</version>
+		</dependency>
+
+
+
 	</dependencies>
 
 	<build>
@@ -89,6 +127,9 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<mainClass>com.zxx.mydemo.MydemoApplication</mainClass>
+				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
