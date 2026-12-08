@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.zxx.mydemo.dto.LoginDTO;
-import com.zxx.mydemo.entity.SysUser;
 import com.zxx.mydemo.service.ISysUserService;
 
 import cn.dev33.satoken.stp.StpUtil;
@@ -45,7 +44,7 @@ public class LoginController {
     }
 
     @GetMapping("/userInfo")
-    public SysUser userInfo() {
+    public SaResult userInfo() {
         return SaResult.ok("获取用户信息成功").setData(sysUserService.getUserInfo());
     }
 }
