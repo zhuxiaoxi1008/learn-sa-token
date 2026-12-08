@@ -1,62 +1,82 @@
 <template>
-  <div class="login-box">
-    <h3>登录</h3>
-    <div>
-      <label>用户名：</label>
-      <input v-model="form.username" placeholder="请输入用户名" />
-    </div>
-    <div>
-      <label>密码：</label>
-      <input v-model="form.password" type="password" placeholder="请输入密码" />
-    </div>
-    <button @click="handleLogin">登录</button>
+  <div class="box">
+    <el-card header="用户系统" style="width: 360px">
+      <el-tabs v-model="mode">
+        <el-tab-pane label="登录" name="login" />
+        <el-tab-pane label="注册" name="register" />
+      </el-tabs>
+
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="70px">
+        <el-form-item label="用户名" prop="username">
+          <el-input v-model="form.username" placeholder="请输入用户名" />
+        </el-form-item>
+        <el-form-item label="密码" prop="password">
+          <el-input
+            v-model="form.password"
+            type="password"
+            show-password
+            placeholder="请输入密码"
+            @keyup.enter="onSubmit"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" @click="onSubmit" style="width: 100%">
+            {{ mode === 'login' ? '登 录' : '注 册' }}
+          </el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
   </div>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-import request from '@/utils/request'
-import router from '@/router'
+<script setup lang="ts">
+import { loginApi, registerApi } from '@/api/auth'
+import { ElMessage } from "element-plus"
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-const form = ref({
-  username: 'admin',
-  password: 'admin'
-})
+const router = useRouter()
+const formRef = ref<any>()
+const loading = ref(false)
+const mode = ref<'login' | 'register'>('login')
 
-const handleLogin = async () => {
+const form = reactive({ username: '', password: '' })
+
+const rules: FormRules = {
+  username: [{ required: true, message: '用户名不能为空', trigger: 'blur' }],
+  password: [
+    { required: true, message: '密码不能为空', trigger: 'blur' },
+    { min: 6, max: 20, message: '密码长度6-20位', trigger: 'blur' },
+  ],
+}
+
+async function onSubmit() {
+  await formRef.value?.validate()
+  loading.value = true
   try {
-    // GET 传参，拼接在 url 上，和你示例一致
-    const res = await request.get('/user/doLogin', {
-      params: {
-        username: form.value.username,
-        password: form.value.password,
-        deviceType: 'PC'
-      }
-    })
-    let tokenValue = res.data.tokenValue
-    localStorage.setItem('token', tokenValue)
-    console.log('登录结果：', res)
-    // alert('登录成功')
-    router.push({ path: '/' })
-  } catch (err) {
-    alert('登录失败')
+    if (mode.value === 'register') {
+      const res = await registerApi(form)
+      ElMessage.success(res.msg)               // 注册成功 → 切回登录
+      mode.value = 'login'
+    } else {
+      const res = await loginApi(form)
+      localStorage.setItem('satoken', res.data) // 存 token，请求拦截器自动携带
+      ElMessage.success('登录成功')
+      router.push('/')
+    }
+  } catch {
+    // 错误提示已在 request 拦截器统一处理，这里无需重复
+  } finally {
+    loading.value = false
   }
 }
 </script>
 
 <style scoped>
-.login-box {
-  width: 300px;
-  margin: 80px auto;
-}
-div {
-  margin: 10px 0;
-}
-input {
-  width: 180px;
-  padding: 4px;
-}
-button {
-  padding: 5px 12px;
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
 }
 </style>

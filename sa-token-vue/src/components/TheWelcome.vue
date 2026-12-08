@@ -10,15 +10,14 @@
 
 <script setup>
 
-import request from '@/utils/request'
+import { getUserInfoApi } from '@/api/auth'
 import { ref } from 'vue'
 
 const data = ref(null)
 
 
 const init = async () => {
-  const res = await request.get('/user/tokenInfo')
-  console.log(res)
+  const res = await getUserInfoApi()
   if (res.code == 200) {
     data.value = res.data
   }

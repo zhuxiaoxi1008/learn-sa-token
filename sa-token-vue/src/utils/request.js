@@ -1,5 +1,6 @@
-import axios from 'axios'
 import router from '@/router'
+import axios from 'axios'
+import { ElMessage } from 'element-plus'
 
 // 创建实例
 const service = axios.create({
@@ -26,8 +27,11 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   response => {
     if(response.data.code === 401) {
-      console.warn('登录过期，请重新登录')
+      ElMessage.error('登录过期，请重新登录')
       router.push('/login')
+    }
+    if(response.data.code !== 200) {
+      return ElMessage.error(response.data.message)
     }
     return response.data
   },
