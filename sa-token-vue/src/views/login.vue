@@ -60,7 +60,7 @@ async function onSubmit() {
       mode.value = 'login'
     } else {
       const res = await loginApi(form)
-      localStorage.setItem('satoken', res.data) // 存 token，请求拦截器自动携带
+      localStorage.setItem('token', res.data) // 存 token，请求拦截器自动携带
       ElMessage.success('登录成功')
       router.push('/')
     }

@@ -20,6 +20,7 @@ const init = async () => {
   const res = await getUserInfoApi()
   if (res.code == 200) {
     data.value = res.data
+    console.log(data.value)
   }
 }
 
