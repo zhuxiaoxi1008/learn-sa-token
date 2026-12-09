@@ -1,13 +1,13 @@
 <script setup lang="ts">
-  import router from '@/router';
-import request from '@/utils/request';
+import { logoutApi } from '@/api/auth';
+import router from '@/router';
 
 defineProps<{
   msg: string
 }>()
 
 const logout = async () => {
-  const res = await request.get('/user/logout')
+  const res = await logoutApi()
   if (res.code == 200) {
     router.push('/login')
   }

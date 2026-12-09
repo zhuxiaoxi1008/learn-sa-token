@@ -29,6 +29,7 @@ service.interceptors.response.use(
     if(response.data.code === 401) {
       ElMessage.error('登录过期，请重新登录')
       router.push('/login')
+      return
     }
     if(response.data.code !== 200) {
       return ElMessage.error(response.data.message)
