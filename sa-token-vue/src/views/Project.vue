@@ -32,7 +32,7 @@ const handleDelete = async (projectId: number) => {
   const res: any = await deleteProject(projectId)
 
   // ③ 判断后端 SaResult.msg（不是 message！）
-  if (res.code !== 200 && res.msg?.includes('二级认证')) {
+  if (res.code === 5001 && res.msg?.includes('二级认证')) {
     // ④ 弹密码框做二级认证
     const authed = await doSafeAuth()
     if (!authed) return            // 取消或密码错误，终止

@@ -1,11 +1,12 @@
 package com.zxx.mydemo.controller;
 
-import cn.dev33.satoken.annotation.SaCheckSafe;
-import cn.dev33.satoken.stp.StpUtil;
-import cn.dev33.satoken.util.SaResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import cn.dev33.satoken.annotation.SaCheckSafe;
+import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.util.SaResult;
 
 @RestController
 @RequestMapping("/project")
@@ -36,7 +37,7 @@ public class ProjectController {
     public SaResult delete(@RequestParam Long projectId) {
         // 未通过二级认证时，不执行业务，提示前端去认证
         if (!StpUtil.isSafe()) {
-            return SaResult.error("删除失败，请先完成二级认证");
+            return SaResult.error("删除失败，请先完成二级认证").setCode(5001);
         }
 
         // ... 这里执行真实删除逻辑（deleteById 等）

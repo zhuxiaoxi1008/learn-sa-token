@@ -8,7 +8,7 @@
   </div>
 </template>
 
-<script setup>
+<script lang="ts" setup>
 
 import { getUserInfoApi } from '@/api/auth'
 import { ref } from 'vue'

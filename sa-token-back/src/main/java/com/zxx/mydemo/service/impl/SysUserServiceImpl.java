@@ -42,7 +42,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
         if (user == null || !BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
             throw new IllegalArgumentException("用户名或密码错误");
         }
-
+        if (user.getStatus() != 1) {
+            throw new IllegalArgumentException("用户已被禁用");
+        }
         user.setPassword(null);
         return user;
     }

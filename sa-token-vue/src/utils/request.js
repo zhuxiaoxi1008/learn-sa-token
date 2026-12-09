@@ -31,9 +31,15 @@ service.interceptors.response.use(
       router.push('/login')
       return
     }
-    if(response.data.code !== 200) {
-      return ElMessage.error(response.data.message)
+
+    if([5001].includes(response.data.code)) {
+      return response.data
     }
+
+    if(response.data.code !== 200) {
+      return ElMessage.error(response.data.msg)
+    }
+    
     return response.data
   },
   error => {
