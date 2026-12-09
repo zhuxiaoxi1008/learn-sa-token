@@ -15,6 +15,5 @@ import com.zxx.mydemo.entity.SysUser;
 public interface ISysUserService extends IService<SysUser> {
     void register(LoginDTO  loginDTO);
     SysUser login(LoginDTO  loginDTO);
-    SysUser getUserInfo();
-
+    Object getUserInfo();
 }

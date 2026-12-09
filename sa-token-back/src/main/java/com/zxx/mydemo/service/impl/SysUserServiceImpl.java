@@ -12,7 +12,8 @@ import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.StpUtil;
 
 @Service
-public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
+@SuppressWarnings("all")
+public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>   // ★ 补上这行
         implements ISysUserService {
 
     @Override
@@ -45,6 +46,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
         if (user.getStatus() != 1) {
             throw new IllegalArgumentException("用户已被禁用");
         }
+
         user.setPassword(null);
         return user;
     }
@@ -53,11 +55,10 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
     public SysUser getUserInfo() {
         long id = StpUtil.getLoginIdAsLong();
         SysUser user = getById(id);
-        if(user == null) {
+        if (user == null) {
             throw new IllegalArgumentException("用户不存在");
         }
         user.setPassword(null);
         return user;
     }
-
 }
