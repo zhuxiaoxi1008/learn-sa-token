@@ -1,0 +1,41 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "S1Application",
+            "request": "launch",
+            "mainClass": "com.sso.s1.S1Application",
+            "projectName": "com.sso-s1"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-CenterApplication<com.sso-center>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.sso.center.CenterApplication",
+            "projectName": "com.sso-center",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-S2Application<com.sso-s2>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.sso.s2.S2Application",
+            "projectName": "com.sso-s2",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-S3Application<com.sso-s3>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.sso.s3.S3Application",
+            "projectName": "com.sso-s3",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
