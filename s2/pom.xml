@@ -73,6 +73,11 @@
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
         -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-forest</artifactId>
+            <version>${sa-token.version}</version>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>

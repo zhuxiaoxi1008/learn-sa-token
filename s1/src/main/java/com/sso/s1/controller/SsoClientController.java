@@ -1,44 +1,56 @@
 package com.sso.s1.controller;
 
-import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import cn.dev33.satoken.context.SaHolder;
-import cn.dev33.satoken.sso.SaSsoManager;
-import cn.dev33.satoken.sso.config.SaSsoClientConfig;
+import cn.dev33.satoken.sso.processor.SaSsoClientProcessor;
+import cn.dev33.satoken.sso.template.SaSsoClientTemplate;
 import cn.dev33.satoken.stp.StpUtil;
-import cn.dev33.satoken.util.SaFoxUtil;
-import cn.dev33.satoken.util.SaResult;
-import jakarta.servlet.http.HttpServletRequest;
+
 /**
  * Sa-Token-SSO Client端 Controller 
- * @author click33
  */
 @RestController
 public class SsoClientController {
 
-	// SSO-Client端：首页 
+	// 首页 
 	@RequestMapping("/")
-	public String index(HttpServletRequest request) {
-		String url = SaFoxUtil.encodeUrl( SaFoxUtil.joinParam(SaHolder.getRequest().getUrl(), request.getQueryString()) );
-		SaSsoClientConfig cfg = SaSsoManager.getClientConfig();
-
-
-		String str = "<h2>Sa-Token SSO-Client 应用端 (模式一)</h2>" +
+	public String index() {
+		String str = "<h2>Sa-Token SSO-Client 应用端 (模式二)</h2>" +
 					"<p>当前会话是否登录：" + StpUtil.isLogin() + " (" + StpUtil.getLoginId("") + ")</p>" +
-					"<p>" +
-						"<a href='" + cfg.splicingAuthUrl() + "?mode=simple&client=" + cfg.getClient() + "&redirect=" + url + "'>登录</a> - " +
-						"<a href='" + cfg.splicingSignoutUrl() + "?back=" + url + "'>注销</a> " +
+					"<p> " +
+						"<a href='/sso/login?back=/'>登录</a> - " +
+						"<a href='/sso/logoutByAlone?back=/'>单应用注销</a> - " +
+						"<a href='/sso/logout?back=self'>全端注销</a> - " +
+						"<a href='/sso/myInfo' target='_blank'>账号资料</a>" +
 					"</p>";
 		return str;
 	}
 	
-	// 全局异常拦截 
-	@ExceptionHandler
-	public SaResult handlerException(Exception e) {
-		e.printStackTrace(); 
-		return SaResult.error(e.getMessage());
+	/*
+	 * SSO-Client端：处理所有SSO相关请求 
+	 * 		http://{host}:{port}/sso/login			-- Client 端登录地址
+	 * 		http://{host}:{port}/sso/logout			-- Client 端注销地址（isSlo=true时打开）
+	 * 		http://{host}:{port}/sso/pushC			-- Client 端接收消息推送地址
+	 */
+	@RequestMapping("/sso/*")
+	public Object ssoRequest() {
+		return SaSsoClientProcessor.instance.dister();
 	}
-	
+
+	// 配置SSO相关参数
+	@Autowired
+	private void configSso(SaSsoClientTemplate ssoClientTemplate) {
+
+	}
+
+	// 当前应用独自注销 (不退出其它应用)
+	@RequestMapping("/sso/logoutByAlone")
+	public Object logoutByAlone() {
+		StpUtil.logout();
+		return SaSsoClientProcessor.instance._ssoLogoutBack(SaHolder.getRequest(), SaHolder.getResponse());
+	}
+
 }

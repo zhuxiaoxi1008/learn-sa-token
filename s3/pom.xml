@@ -11,7 +11,7 @@
     </parent>
 
     <groupId>com.sso</groupId>
-    <artifactId>s1</artifactId>
+    <artifactId>s3</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>s3</name>
     <description>Sa-Token SSO Server</description>
@@ -73,6 +73,12 @@
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
         -->
+
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-forest</artifactId>
+            <version>${sa-token.version}</version>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
